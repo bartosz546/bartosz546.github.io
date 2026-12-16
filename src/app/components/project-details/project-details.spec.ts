@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { ProjectDetails } from './project-details';
 import { PROJECTS, Project } from '../../models';
+import { PROJECTS_PL } from '../../models/project.data.pl';
+import { TranslationService } from '../../i18n/translation.service';
 
 const WITH_URL: Project[] = [
   { image: 'Q88.png', tag: 'A', name: 'Linked', blurb: 'one', url: 'https://example.com' },
@@ -39,12 +41,35 @@ describe('ProjectDetails', () => {
     const { el, cmp, sync } = await render();
     cmp.open(PROJECTS.length - 1);
     await sync();
-    (el.querySelector('[aria-label="Next project"]') as HTMLButtonElement).click();
+    (el.querySelector('[aria-label="Następny projekt"]') as HTMLButtonElement).click();
     await sync();
     expect(el.querySelector('.counter')?.textContent?.trim()).toBe(`1 / ${PROJECTS.length}`);
-    (el.querySelector('[aria-label="Previous project"]') as HTMLButtonElement).click();
+    (el.querySelector('[aria-label="Poprzedni projekt"]') as HTMLButtonElement).click();
     await sync();
     expect(el.querySelector('.counter')?.textContent?.trim()).toBe(`${PROJECTS.length} / ${PROJECTS.length}`);
+  });
+
+  it('shows the Polish tag, blurb and controls by default', async () => {
+    const { el, cmp, sync } = await render();
+    cmp.open(0);
+    await sync();
+    const pl = PROJECTS_PL[PROJECTS[0].name];
+    expect(el.querySelector('.tag')?.textContent?.trim()).toBe(pl.tag);
+    expect(el.querySelector('.blurb')?.textContent?.trim()).toBe(pl.blurb);
+    expect(el.querySelector('.close')?.getAttribute('aria-label')).toBe('Zamknij szczegóły projektu');
+  });
+
+  it('switches to English in place', async () => {
+    const { el, cmp, sync } = await render(WITH_URL);
+    cmp.open(0);
+    await sync();
+    expect(el.querySelector('a.visit')?.textContent).toContain('Zobacz projekt');
+    TestBed.inject(TranslationService).setLang('en');
+    await sync();
+    expect(el.querySelector('a.visit')?.textContent).toContain('Visit project');
+    expect(el.querySelector('.close')?.getAttribute('aria-label')).toBe('Close project details');
+    expect(el.querySelector('[aria-label="Next project"]')).not.toBeNull();
+    expect(el.querySelector('[aria-label="Previous project"]')).not.toBeNull();
   });
 
   it('steps with the arrow keys', async () => {

@@ -1,14 +1,14 @@
 # Personal Portfolio — Product Requirements
 
 ## Overview
-A single-page personal portfolio for software engineer **Bartosz Kurek**, built with Angular (standalone components): hero intro with photo, tech stack marquee, career timeline, impact stats, a 15-project work grid, and a contact/footer section. Built with bold scroll/mouse-driven animation (parallax orbs, photo/card 3D tilt, scroll-reveal, animated timeline progress line).
+A single-page personal portfolio for software engineer **Bartosz Kurek**, built with Angular (standalone components): hero intro with photo, tech stack marquee, career timeline, impact stats, a 10-project work grid, and a contact/footer section. Built with bold scroll/mouse-driven animation (parallax orbs, photo/card 3D tilt, scroll-reveal, animated timeline progress line).
 
 Source of truth for visuals, copy, and data: the design handoff at
 `C:\Users\barto\Downloads\Personal portfolio webpage With Angular Translation Explanation\design_handoff_portfolio_angular\` (`README.md` + `reference-design.html` + `assets/` + `screenshots/`). Colors, typography, spacing, copy, and layout are **final — recreate pixel-for-pixel**. The reference HTML is a design prototype only (inline styles, tiny React-like runtime) — re-implement idiomatically in Angular, don't port the runtime.
 
 ## Goals
 - Present a polished, high-signal personal brand (recruiters, clients, collaborators).
-- Showcase 15 real projects and 8 real experience entries with enough detail to demonstrate skill.
+- Showcase 10 real projects and 8 real experience entries with enough detail to demonstrate skill.
 - Make it effortless for a visitor to reach out directly (email / LinkedIn / GitHub).
 - Fully responsive (mobile, tablet, desktop) with the animation/interaction behavior described below.
 
@@ -21,6 +21,7 @@ Source of truth for visuals, copy, and data: the design handoff at
 ## Infrastructure tasks
 
 - **Task I1 — Migrate to latest stable Angular:** Upgrade the project from its scaffolded Angular version to the current latest stable Angular major version, updating all npm dependencies (Angular packages, CLI, RxJS, zone.js, TypeScript, test tooling, etc.) to versions compatible with that release. Apply any required code migrations (e.g. control-flow syntax, schematics-driven updates), ensure `ng build` and `ng test` both pass afterward. Follows the same subagent workflow as feature tasks (plan → implement → review → test → log).
+- **Task I2 — Polish translation (default) + language switcher:** Translate all user-facing copy to Polish and make Polish the default; keep English via a PL | EN header switcher. Runtime signal-based TranslationService with typed pl/en dictionaries (no new deps), localStorage persistence, <html lang> and title follow active language; project names untranslated. Static GitHub Pages compatible. Same subagent workflow.
 
 ## Tech constraints
 - Angular, standalone components — see Task I1 for migration off the scaffolded baseline.
@@ -71,8 +72,8 @@ Fixed top, full width, `padding:20px 48px`, background `oklch(0.16 0.02 250 / 0.
 ### 6. Projects / Selected Work (id="work")
 - Max-width 1200px, `padding:100px 48px 140px`.
 - Eyebrow "CHAPTER 03 · SELECTED WORK" + H2 "Real projects. **Real production.**"
-- 3-column grid (`gap:24px`) of 15 cards. Each card: 160px-tall cover image (object-fit cover), padding block with mono tag/category label (accent), title (Bricolage Grotesque 700, 18px), 1-line blurb (14px). Cards 3D-tilt toward the cursor on mousemove (see Interactions) and fade up on scroll.
-- All 15 entries (typed `Project[]` data array, image path relative to `assets/`):
+- 3-column grid (`gap:24px`) of 10 cards. Each card: 160px-tall cover image (object-fit cover), padding block with mono tag/category label (accent), title (Bricolage Grotesque 700, 18px), 1-line blurb (14px). Cards 3D-tilt toward the cursor on mousemove (see Interactions) and fade up on scroll.
+- All 10 entries (typed `Project[]` data array, image path relative to `assets/`):
 
   | Image | Tag | Name | Blurb |
   |---|---|---|---|
@@ -83,14 +84,9 @@ Fixed top, full width, `padding:20px 48px`, background `oklch(0.16 0.02 250 / 0.
   | CardanoConnect.png | Founder · Blockchain | Dapp Connect | Authorization system for Cardano, Solana & Ethereum dApps, built with modern Angular web components and Node.js. |
   | Q88.png | Platform · Maritime | Q88 | Maritime data platform centralizing vessel documentation, questionnaires, and operational data. |
   | lost_relics.webp | Game Dev · NetEnt | Lost Relics — Slot Game | Core game logic and high-performance client animations for a top-selling slot title generating $20M+ in revenue. |
+  | twin-spin-thumbnail.webp | Game Dev · NetEnt | Twin Spin | Core game logic and client animations for a classic 243-ways video slot with expanding linked Twin Reels. |
   | steem-secure-login.png | Founder · Web3 | STEEM Secure Login | One of the first browser-extension wallets for Web 3.0, built for the STEEM blockchain. |
   | hive-lottery.png | Blockchain · HIVE | Provably Fair Lottery | HIVE blockchain lottery prototype implementing the Provably Fair protocol for verifiable, tamper-proof draws. |
-  | thumbnail-crypto-miner.webp | Game Dev · HIVE | Crypto Miner | A dark cyber slot experience where cryptocurrency mining meets neon hacker aesthetics and high-energy spins. |
-  | EuropeanRoulette-thumbnail.webp | Game Dev · HIVE | European Roulette | Modern European Roulette built for seamless gameplay and authentic casino mechanics on the HIVE blockchain. |
-  | Video-Poker-thumbnail.webp | Game Dev · HIVE | Video Poker | A lightweight video poker game designed for reliable performance and fluid gameplay across platforms. |
-  | BlackJack-thumbnail.webp | Game Dev · HIVE | Blackjack | An immersive blackjack table letting players control three hands at once, splitting up to four for deeper strategy. |
-  | SteemStone-thumbnail.webp | Game Dev · HIVE | Hive Stone | A gem-mining themed slot game for the HIVE blockchain with vibrant visuals and reward mechanics. |
-  | thumbnail-to-the-mars.webp | Game Dev · HIVE | To The Mars | A Dogecoin-themed arcade crypto game built for the HIVE ecosystem — playful visuals, fast rounds. |
 
 ### 7. Contact / Footer (id="contact")
 - Centered text block, `padding:140px 48px 60px`, top hairline border.
@@ -145,7 +141,7 @@ No real app state. Only ephemeral, purely presentational, DOM-driven state:
 Port all of the above into `src/app/_tokens.scss` (or similar) as CSS custom properties, consumed by every component's SCSS — avoid re-typing oklch values per component.
 
 ## Assets
-Copy everything from the design handoff's `assets/` folder into `src/assets/`: `My-Portrait.jpg` (headshot) and the 15 project thumbnails (`visit-pieniny.png`, `Provably-Fair.png`, `Position-List-Q88_Android.png`, `Position-List-Q88_iOS.png`, `CardanoConnect.png`, `Q88.png`, `lost_relics.webp`, `steem-secure-login.png`, `hive-lottery.png`, `thumbnail-crypto-miner.webp`, `EuropeanRoulette-thumbnail.webp`, `Video-Poker-thumbnail.webp`, `BlackJack-thumbnail.webp`, `SteemStone-thumbnail.webp`, `thumbnail-to-the-mars.webp`). Reference `screenshots/*.png` for visual QA during review.
+Copy everything from the design handoff's `assets/` folder into `src/assets/`: `My-Portrait.jpg` (headshot) and the 10 project thumbnails (`visit-pieniny.png`, `Provably-Fair.png`, `Position-List-Q88_Android.png`, `Position-List-Q88_iOS.png`, `CardanoConnect.png`, `Q88.png`, `lost_relics.webp`, `twin-spin-thumbnail.webp`, `steem-secure-login.png`, `hive-lottery.png`). Reference `screenshots/*.png` for visual QA during review.
 
 ## Task breakdown
 
@@ -158,7 +154,7 @@ Each task below is implemented independently via the subagent workflow in [CLAUD
 5. **Tech stack marquee component** — Duplicated pill-chip row, pure-CSS infinite scroll loop, verbatim stack list.
 6. **Experience component** — Vertical timeline from the `ExperienceEntry[]` model, `IntersectionObserver` scroll-reveal per entry, scroll-driven timeline progress fill.
 7. **Stats component** — 4-column stat grid from the `Stat[]` model, scroll-reveal.
-8. **Projects component** — 15-card responsive grid from the `Project[]` model, mousemove tilt + hover lift per card, scroll-reveal.
+8. **Projects component** — 10-card responsive grid from the `Project[]` model, mousemove tilt + hover lift per card, scroll-reveal.
 9. **Contact/Footer component** — Eyebrow/H2/subline, 3 CTA pills (email/LinkedIn/GitHub), footer copyright/location line, colophon note.
 10. **Global responsive & accessibility polish** — Responsive breakpoints across all sections (mobile/tablet/desktop grid collapses), alt text audit, contrast check, `prefers-reduced-motion` handling, keyboard nav check.
 11. **Performance pass** — Lighthouse run on the built app, fix findings (image sizing/lazy-loading, font loading strategy, etc.) to reach ≥90 performance/accessibility.

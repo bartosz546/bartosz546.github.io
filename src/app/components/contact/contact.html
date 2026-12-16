@@ -1,9 +1,9 @@
 <section id="contact" class="contact" aria-labelledby="contact-heading">
   <div class="panel">
-    <h2 id="contact-heading">Let's talk.</h2>
-    <p class="subline">Have a project, a question or just want to say hi? My inbox is open.</p>
+    <h2 id="contact-heading">{{ i18n.t().contact.heading }}</h2>
+    <p class="subline">{{ i18n.t().contact.subline }}</p>
     <a class="email" href="mailto:Bartosz546@gmail.com">Bartosz546&#64;gmail.com</a>
-    <nav class="social" aria-label="Social links">
+    <nav class="social" [attr.aria-label]="i18n.t().contact.socialLabel">
       <a href="https://github.com/bartosz546" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://www.linkedin.com/in/bartosz546/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </nav>

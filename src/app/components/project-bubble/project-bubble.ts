@@ -3,6 +3,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Project } from '../../models';
 import { BubblePop } from '../bubble-pop/bubble-pop';
 import { prefersReducedMotion } from '../../utils/motion';
+import { TranslationService } from '../../i18n/translation.service';
 
 export type BubblePhase = 'idle' | 'popping' | 'hidden' | 'reforming';
 
@@ -34,6 +35,7 @@ export class ProjectBubble {
   readonly popped = output<void>();
 
   readonly phase = signal<BubblePhase>('idle');
+  protected readonly i18n = inject(TranslationService);
   protected readonly reducedMotion = prefersReducedMotion();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

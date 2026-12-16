@@ -30,8 +30,9 @@
   }
 }
 
-// Party toggle, divider, then the links; "Say hello" stays last.
+// Party toggle, divider, then the links; "Say hello" stays last. The PL | EN switch follows.
 .header-actions {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -88,7 +89,22 @@
   }
 }
 
-// Small screens: wordmark on row 1, the whole action group left-aligned on row 2.
+// Too narrow for one row (the Polish row needs ~940px): the PL | EN switch shares row 1 with
+// the wordmark and the action group drops to row 2 (right-aligned on tablets).
+@media (max-width: 959px) {
+  .lang-switch {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .header-actions {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+
+// Small screens: the action group is left-aligned on row 2.
 @media (max-width: 767px) {
   .site-header {
     padding: 16px 20px;
@@ -96,7 +112,7 @@
   }
 
   .header-actions {
-    flex-basis: 100%;
+    justify-content: flex-start;
     gap: 4px;
   }
 
@@ -108,18 +124,24 @@
     gap: 0;
   }
 
+  // Tight enough that toggle + Home/About/Work + "Say hello" share one row at 375px.
   .nav-link {
-    padding: 12px 10px;
+    padding: 12px 7px;
   }
 
   .nav-cta {
     margin-left: 4px;
-    padding: 12px 16px;
+    padding: 12px 14px;
   }
 }
 
-@media (max-width: 359px) {
+// Below 375px (e.g. 360px phones) the Polish labels need a little less padding to stay on one row.
+@media (max-width: 374px) {
   .nav-link {
-    padding: 12px 8px;
+    padding: 12px 5px;
+  }
+
+  .nav-cta {
+    padding: 12px 12px;
   }
 }

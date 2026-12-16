@@ -3,7 +3,7 @@
 }
 
 <button #allButton type="button" class="all-projects" aria-haspopup="dialog" (click)="openAll()">
-  All projects <span class="all-count">({{ dialogProjects().length }})</span>
+  {{ i18n.t().bubbleField.allProjects }} <span class="all-count">({{ dialogProjects().length }})</span>
 </button>
 
 <app-project-details [projects]="dialogProjects()" (closed)="onClosed()" />

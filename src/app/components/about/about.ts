@@ -1,9 +1,5 @@
-import { Component } from '@angular/core';
-
-interface AboutFact {
-  label: string;
-  value: string;
-}
+import { Component, inject } from '@angular/core';
+import { TranslationService } from '../../i18n/translation.service';
 
 @Component({
   selector: 'app-about',
@@ -11,8 +7,5 @@ interface AboutFact {
   styleUrl: './about.scss',
 })
 export class About {
-  protected readonly facts: readonly AboutFact[] = [
-    { label: 'Based in', value: 'Cracow, Poland (Remote)' },
-    { label: 'Into', value: 'AI tooling, maritime platforms, blockchain, 3D animations & art' },
-  ];
+  protected readonly i18n = inject(TranslationService);
 }

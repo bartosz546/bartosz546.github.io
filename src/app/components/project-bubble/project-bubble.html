@@ -1,10 +1,11 @@
 @let p = project();
+@let lp = i18n.project(p);
 <button type="button" class="bubble" aria-haspopup="dialog" (click)="pop()">
   <span class="bubble-thumb">
     <img [ngSrc]="'assets/' + p.image" fill alt="" />
   </span>
   <span class="bubble-title">{{ p.name }}</span>
-  <span class="bubble-sub">{{ p.tag }}</span>
+  <span class="bubble-sub">{{ lp.tag }}</span>
 </button>
 @if (phase() === 'popping' && !reducedMotion) {
   <app-bubble-pop />

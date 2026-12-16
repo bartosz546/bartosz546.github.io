@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { POP_MS, ProjectBubble } from './project-bubble';
 import { Project } from '../../models';
+import { PROJECTS_PL } from '../../models/project.data.pl';
+import { TranslationService } from '../../i18n/translation.service';
 
 const BASE: Project = { image: 'Q88.png', tag: 'Maritime SaaS', name: 'Q88', blurb: '', url: 'https://example.com' };
 
@@ -30,8 +32,12 @@ describe('ProjectBubble', () => {
   });
 
   it('renders the title, tag and a decorative thumbnail', async () => {
-    const { el } = await render();
+    const { fixture, el } = await render();
     expect(el.querySelector('.bubble-title')?.textContent?.trim()).toBe('Q88');
+    expect(el.querySelector('.bubble-sub')?.textContent?.trim()).toBe(PROJECTS_PL['Q88'].tag);
+    TestBed.inject(TranslationService).setLang('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
     expect(el.querySelector('.bubble-sub')?.textContent?.trim()).toBe('Maritime SaaS');
     const img = el.querySelector('.bubble-thumb img');
     expect(img?.getAttribute('src')).toBe('assets/Q88.png');

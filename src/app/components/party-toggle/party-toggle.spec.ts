@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ATTRACT_MS, PartyToggle } from './party-toggle';
 import { PartyModeService } from '../../party/party-mode.service';
 import { PARTY_AUDIO_FACTORY, PartyAudio } from '../../party/party-audio';
+import { TranslationService } from '../../i18n/translation.service';
 
 /** Minimal <audio> stand-in; play() returns a promise the spec can reject. */
 function fakeAudio() {
@@ -35,6 +36,8 @@ describe('PartyToggle', () => {
       imports: [PartyToggle],
       providers: [{ provide: PARTY_AUDIO_FACTORY, useValue: vi.fn(() => fake.audio as unknown as PartyAudio) }],
     }).compileComponents();
+    // Copy assertions below are in English; one case checks the Polish default.
+    TestBed.inject(TranslationService).setLang('en');
   });
 
   async function render() {
@@ -60,6 +63,15 @@ describe('PartyToggle', () => {
     if (node instanceof Element && node.getAttribute('aria-hidden') === 'true') return '';
     return Array.from(node.childNodes).map(accessibleText).join('');
   }
+
+  it('is labelled in Polish by default', async () => {
+    TestBed.inject(TranslationService).setLang('pl');
+    const { el, button, fixture } = await render();
+    expect(accessibleText(button).trim()).toBe('Tryb imprezy');
+    const desc = el.querySelector('#' + button.getAttribute('aria-describedby'))?.textContent ?? '';
+    expect(desc).toBe('Odtwarza muzykę z migającymi animacjami');
+    fixture.nativeElement.remove();
+  });
 
   it('is a native button named "Party mode" with a description', async () => {
     const { el, button, fixture } = await render();

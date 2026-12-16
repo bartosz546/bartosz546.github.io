@@ -3,6 +3,8 @@ import { provideRouter } from '@angular/router';
 import { WorkPage } from './work';
 import { PROJECTS, Project } from '../../models';
 import { PARTY_AUDIO_FACTORY } from '../../party/party-audio';
+import { PROJECTS_PL } from '../../models/project.data.pl';
+import { TranslationService } from '../../i18n/translation.service';
 
 const CUSTOM: Project[] = [
   { image: 'Q88.png', tag: 'A', name: 'Alpha', blurb: 'first' },
@@ -42,27 +44,40 @@ describe('WorkPage', () => {
     expect(section.getAttribute('aria-labelledby')).toBe('work-heading');
     const h1 = el.querySelector('h1')!;
     expect(h1.id).toBe('work-heading');
-    expect(h1.textContent?.trim()).toBe('All projects');
+    expect(h1.textContent?.trim()).toBe('Wszystkie projekty');
     expect(h1.getAttribute('tabindex')).toBe('-1');
-    expect(el.querySelector('.eyebrow')?.textContent?.trim()).toBe('Work');
-    expect(el.querySelector('.count')?.textContent?.trim()).toBe(`${PROJECTS.length} projects`);
-    expect(PROJECTS.length).toBe(15);
+    expect(el.querySelector('.eyebrow')?.textContent?.trim()).toBe('Projekty');
+    expect(el.querySelector('.count')?.textContent?.trim()).toBe('10 projektów');
+    expect(PROJECTS.length).toBe(10);
   });
 
   it('renders one card per project with tag, name (as a dialog button in an h2) and blurb', async () => {
     const { el, items } = await render();
     expect(el.querySelector('ul.grid')?.getAttribute('role')).toBe('list');
     const list = items();
-    expect(list.length).toBe(15);
+    expect(list.length).toBe(10);
     list.forEach((li, i) => {
       const button = li.querySelector('h2 > button')!;
       expect(button.getAttribute('type')).toBe('button');
       expect(button.getAttribute('aria-haspopup')).toBe('dialog');
       expect(button.textContent?.trim()).toBe(PROJECTS[i].name);
       expect(li.querySelectorAll('button').length).toBe(1);
+      expect(li.querySelector('.tag')?.textContent?.trim()).toBe(PROJECTS_PL[PROJECTS[i].name].tag);
+      expect(li.querySelector('.blurb')?.textContent?.trim()).toBe(PROJECTS_PL[PROJECTS[i].name].blurb);
+      expect(li.querySelector('img')?.getAttribute('src')).toContain(PROJECTS[i].image);
+    });
+  });
+
+  it('switches to English in place', async () => {
+    const { el, sync, items } = await render();
+    TestBed.inject(TranslationService).setLang('en');
+    await sync();
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('All projects');
+    expect(el.querySelector('.eyebrow')?.textContent?.trim()).toBe('Work');
+    expect(el.querySelector('.count')?.textContent?.trim()).toBe(`${PROJECTS.length} projects`);
+    items().forEach((li, i) => {
       expect(li.querySelector('.tag')?.textContent?.trim()).toBe(PROJECTS[i].tag);
       expect(li.querySelector('.blurb')?.textContent?.trim()).toBe(PROJECTS[i].blurb);
-      expect(li.querySelector('img')?.getAttribute('src')).toContain(PROJECTS[i].image);
     });
   });
 
@@ -109,12 +124,12 @@ describe('WorkPage', () => {
   it('handles an empty project list', async () => {
     const { el, items } = await render([]);
     expect(items().length).toBe(0);
-    expect(el.querySelector('.count')?.textContent?.trim()).toBe('0 projects');
+    expect(el.querySelector('.count')?.textContent?.trim()).toBe('0 projektów');
   });
 
   it('accepts a custom project list', async () => {
     const { el, cards } = await render(CUSTOM);
     expect(cards().map((c) => c.textContent?.trim())).toEqual(['Alpha', 'Beta']);
-    expect(el.querySelector('.count')?.textContent?.trim()).toBe('2 projects');
+    expect(el.querySelector('.count')?.textContent?.trim()).toBe('2 projekty');
   });
 });

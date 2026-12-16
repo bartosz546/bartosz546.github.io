@@ -55,3 +55,13 @@ if (typeof HTMLDialogElement !== 'undefined') {
 if (typeof HTMLCanvasElement !== 'undefined') {
   HTMLCanvasElement.prototype.getContext = (() => null) as unknown as HTMLCanvasElement['getContext'];
 }
+
+// Every spec starts in the default language: no stored choice, no leftover <html lang>.
+beforeEach(() => {
+  try {
+    globalThis.localStorage?.clear();
+  } catch {
+    // Storage unavailable.
+  }
+  document.documentElement.removeAttribute('lang');
+});

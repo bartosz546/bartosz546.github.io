@@ -18,6 +18,7 @@ import { ProjectDetails } from '../project-details/project-details';
 import { HOME_SLOTS } from './bubble-physics';
 import { DriftEngine } from './drift-engine';
 import { prefersReducedMotion } from '../../utils/motion';
+import { TranslationService } from '../../i18n/translation.service';
 
 /** Base diameters (px at a 1280px-wide field), in featured order. */
 export const BUBBLE_DIAMETERS = [184, 160, 200, 140, 168, 132, 152, 176] as const;
@@ -37,10 +38,11 @@ interface SlotView {
   styleUrl: './bubble-field.scss',
   host: {
     role: 'region',
-    'aria-label': 'Selected work',
+    '[attr.aria-label]': 'i18n.t().bubbleField.region',
   },
 })
 export class BubbleField {
+  protected readonly i18n = inject(TranslationService);
   /** Projects shown as bubbles (home slots are assigned in order). */
   readonly projects = input<readonly Project[]>(FEATURED_PROJECTS);
   /** Projects the dialog steps through. */

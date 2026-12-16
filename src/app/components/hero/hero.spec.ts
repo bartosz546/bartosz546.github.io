@@ -101,7 +101,7 @@ describe('Hero', () => {
     expect(h1?.textContent?.trim()).toBe('Bartosz Kurek');
     expect(h1?.classList.contains('hero-watermark')).toBe(true);
     expect(h1?.hasAttribute('aria-hidden')).toBe(false);
-    expect(el.querySelector('nav[aria-label="Main"]')).toBeTruthy();
+    expect(el.querySelector('nav[aria-label="Menu główne"]')).toBeTruthy();
     expect(el.querySelector('section#top')).toBeTruthy();
   });
 

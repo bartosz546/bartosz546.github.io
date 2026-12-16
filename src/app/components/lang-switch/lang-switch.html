@@ -1,0 +1,12 @@
+@for (l of langs; track l) {
+  <!-- Accessible name "PL – Polski" keeps the visible code in the name (WCAG 2.5.3). -->
+  <button
+    type="button"
+    class="lang-btn"
+    [attr.lang]="l"
+    [attr.aria-pressed]="i18n.lang() === l"
+    (click)="i18n.setLang(l)"
+  >
+    {{ l.toUpperCase() }}<span class="sr-only"> – {{ i18n.t().langSwitch.names[l] }}</span>
+  </button>
+}

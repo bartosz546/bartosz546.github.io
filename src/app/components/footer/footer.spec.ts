@@ -9,7 +9,7 @@ describe('Footer', () => {
     const el = fixture.nativeElement as HTMLElement;
     const text = el.textContent?.replace(/\s+/g, ' ') ?? '';
     expect(text).toContain('© 2026 Bartosz Kurek');
-    expect(text).toContain('NEXBOT robot concept from the Spline Community, used under CC BY 4.0');
+    expect(text).toContain('Koncepcja robota NEXBOT ze społeczności Spline, użyta na licencji CC BY 4.0');
     const link = el.querySelector('a') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe('https://creativecommons.org/licenses/by/4.0/');
   });

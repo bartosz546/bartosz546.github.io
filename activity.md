@@ -112,3 +112,16 @@ All 11 tasks (1-11; infrastructure Task I1 was N/A — already on latest Angular
 - Party mode keeps playing across pages (root service). Fix: hero now unloads the Spline viewer on destroy (was spamming WebGPU errors after navigating away).
 - Reviewer: CHANGES REQUESTED (h2 inside button, nested header, focus style, spy timing) → fixed → APPROVED. Tester: LCP `priority` warning on mobile → fixed (`[priority]="i < 3"`).
 - Tests/build: PASS (297/297, no budget warnings). Browser desktop + 375px: grid, dialog, focus return, /work → /#about scroll OK.
+
+## 2026-12-16 — Projects cleanup, Twin Spin, Home nav link — COMPLETE
+- Removed gambling projects (user-confirmed): Crypto Miner, European Roulette, Video Poker, Blackjack, Hive Stone, To The Mars + their thumbnails. Kept Lost Relics (user override) and both Provably Fair projects.
+- Added NetEnt "Twin Spin" (Game Dev · NetEnt, link to netent.com); thumbnail `twin-spin-thumbnail.webp` from NetEnt's game-page splash art (user approved download). 10 projects; featured 8 (Twin Spin replaces European Roulette).
+- Nav: "Home" link first (/#top, re-scrolls when already on home, aria-current only on '/'); mobile link padding reduced so 4 links fit at 375px.
+- Reviewer: APPROVED (minors: tight mobile spacing, stale nav.scss comment). Tests/build: PASS (298/298). Browser desktop + 375px: OK, no console errors.
+
+## 2026-12-16 — Polish translation (default) + PL/EN switcher — COMPLETE
+- Runtime i18n, no new deps: signal-based `TranslationService` (`src/app/i18n/`) with typed pl/en dictionaries, default `pl`, choice persisted in `localStorage['bk.lang']` (in-memory fallback), `<html lang>` follows; `index.html` now `lang="pl"`.
+- All user-facing copy translated (nav, party toggle, about, contact, footer, /work incl. Polish plural count, bubble field, project details); project tags/blurbs in `models/project.data.pl.ts` (names stay English as identity keys). `LocalizedTitleStrategy` translates route titles and re-applies on language change.
+- New `LangSwitch` (PL | EN segmented control) in header; accessible names "PL – Polski"/"EN – English" (label-in-name). Header layout adjusted for 768–959px and 360/375px. `tsconfig.app.json` excludes `test-setup.ts` (global beforeEach clears storage/lang).
+- Reviewer: APPROVED with findings (WCAG 2.5.3 label-in-name, tablet wrap, Polish wording) → all fixed.
+- Tests/build: PASS (335/335, 35 files, no budget warnings).

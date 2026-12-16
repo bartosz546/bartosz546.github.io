@@ -51,7 +51,7 @@ describe('BubbleField', () => {
   it('is a labelled region with one bubble button per featured project', async () => {
     const { el } = await render();
     expect(el.getAttribute('role')).toBe('region');
-    expect(el.getAttribute('aria-label')).toBe('Selected work');
+    expect(el.getAttribute('aria-label')).toBe('Wybrane projekty');
     const buttons = el.querySelectorAll('app-project-bubble button.bubble');
     expect(buttons.length).toBe(8);
     expect(Array.from(buttons).map((b) => b.querySelector('.bubble-title')?.textContent?.trim())).toEqual(
@@ -108,7 +108,7 @@ describe('BubbleField', () => {
     vi.useFakeTimers();
     const { el, sync } = await render();
     const pill = el.querySelector('.all-projects') as HTMLButtonElement;
-    expect(pill.textContent?.replace(/\s+/g, ' ').trim()).toBe(`All projects (${PROJECTS.length})`);
+    expect(pill.textContent?.replace(/\s+/g, ' ').trim()).toBe(`Wszystkie projekty (${PROJECTS.length})`);
     pill.click();
     await sync();
     const dialog = el.querySelector('dialog')!;

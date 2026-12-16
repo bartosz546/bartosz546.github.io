@@ -9,7 +9,7 @@ export const FEATURED_PROJECT_NAMES = [
   'Dapp Connect',
   'Provably Fair Lottery',
   'STEEM Secure Login',
-  'European Roulette',
+  'Twin Spin',
 ] as const;
 
 export function selectFeaturedProjects(source: readonly Project[], names: readonly string[]): Project[] {

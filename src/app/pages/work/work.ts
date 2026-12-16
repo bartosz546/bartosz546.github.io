@@ -1,8 +1,9 @@
-import { Component, ElementRef, afterNextRender, input, viewChild, viewChildren } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, input, viewChild, viewChildren } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { Nav } from '../../components/nav/nav';
 import { ProjectDetails } from '../../components/project-details/project-details';
 import { PROJECTS, Project } from '../../models';
+import { TranslationService } from '../../i18n/translation.service';
 
 /** /work: every project as a card grid; a card opens the shared details dialog. */
 @Component({
@@ -12,6 +13,7 @@ import { PROJECTS, Project } from '../../models';
   styleUrl: './work.scss',
 })
 export class WorkPage {
+  protected readonly i18n = inject(TranslationService);
   readonly projects = input<readonly Project[]>(PROJECTS);
 
   private readonly heading = viewChild.required<ElementRef<HTMLHeadingElement>>('heading');

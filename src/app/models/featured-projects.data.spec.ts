@@ -11,7 +11,7 @@ describe('FEATURED_PROJECTS', () => {
       'Dapp Connect',
       'Provably Fair Lottery',
       'STEEM Secure Login',
-      'European Roulette',
+      'Twin Spin',
     ]);
     FEATURED_PROJECTS.forEach((p) => expect(PROJECTS).toContain(p));
   });

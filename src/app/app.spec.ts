@@ -3,6 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { PARTY_AUDIO_FACTORY } from './party/party-audio';
+import { provideI18n } from './i18n/provide-i18n';
 
 describe('App', () => {
   const factory = vi.fn(() => null);
@@ -11,7 +12,7 @@ describe('App', () => {
     factory.mockClear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), { provide: PARTY_AUDIO_FACTORY, useValue: factory }],
+      providers: [provideRouter(routes), provideI18n(), { provide: PARTY_AUDIO_FACTORY, useValue: factory }],
     }).compileComponents();
   });
 

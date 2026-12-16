@@ -13,7 +13,7 @@ describe('Contact', () => {
   });
 
   it('renders the heading and mailto link', () => {
-    expect(el.querySelector('h2')?.textContent?.trim()).toBe("Let's talk.");
+    expect(el.querySelector('h2')?.textContent?.trim()).toBe('Porozmawiajmy.');
     const email = el.querySelector('a.email') as HTMLAnchorElement;
     expect(email.getAttribute('href')).toBe('mailto:Bartosz546@gmail.com');
     expect(email.textContent?.trim()).toBe('Bartosz546@gmail.com');
@@ -21,7 +21,7 @@ describe('Contact', () => {
 
   it('renders GitHub and LinkedIn as safe external links', () => {
     const links = Array.from(
-      el.querySelectorAll('nav[aria-label="Social links"] a'),
+      el.querySelectorAll('nav[aria-label="Media społecznościowe"] a'),
     ) as HTMLAnchorElement[];
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       'https://github.com/bartosz546',

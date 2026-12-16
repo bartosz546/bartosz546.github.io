@@ -48,6 +48,14 @@ export const PROJECTS: Project[] = [
       'Core game logic and high-performance client animations for a top-selling slot title generating $20M+ in revenue.',
   },
   {
+    image: 'twin-spin-thumbnail.webp',
+    tag: 'Game Dev · NetEnt',
+    name: 'Twin Spin',
+    blurb:
+      'Core game logic and client animations for a classic 243-ways video slot with expanding linked Twin Reels.',
+    url: 'https://netent.com/games/twin-spin',
+  },
+  {
     image: 'steem-secure-login.png',
     tag: 'Founder · Web3',
     name: 'STEEM Secure Login',
@@ -59,42 +67,5 @@ export const PROJECTS: Project[] = [
     name: 'Provably Fair Lottery',
     blurb:
       'HIVE blockchain lottery prototype implementing the Provably Fair protocol for verifiable, tamper-proof draws.',
-  },
-  {
-    image: 'thumbnail-crypto-miner.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'Crypto Miner',
-    blurb: 'A dark cyber slot experience where cryptocurrency mining meets neon hacker aesthetics and high-energy spins.',
-  },
-  {
-    image: 'EuropeanRoulette-thumbnail.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'European Roulette',
-    blurb: 'Modern European Roulette built for seamless gameplay and authentic casino mechanics on the HIVE blockchain.',
-  },
-  {
-    image: 'Video-Poker-thumbnail.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'Video Poker',
-    blurb: 'A lightweight video poker game designed for reliable performance and fluid gameplay across platforms.',
-  },
-  {
-    image: 'BlackJack-thumbnail.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'Blackjack',
-    blurb:
-      'An immersive blackjack table letting players control three hands at once, splitting up to four for deeper strategy.',
-  },
-  {
-    image: 'SteemStone-thumbnail.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'Hive Stone',
-    blurb: 'A gem-mining themed slot game for the HIVE blockchain with vibrant visuals and reward mechanics.',
-  },
-  {
-    image: 'thumbnail-to-the-mars.webp',
-    tag: 'Game Dev · HIVE',
-    name: 'To The Mars',
-    blurb: 'A Dogecoin-themed arcade crypto game built for the HIVE ecosystem — playful visuals, fast rounds.',
   },
 ];

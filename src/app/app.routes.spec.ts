@@ -6,13 +6,14 @@ import { routes } from './app.routes';
 import { HomePage } from './pages/home/home';
 import { WorkPage } from './pages/work/work';
 import { PARTY_AUDIO_FACTORY } from './party/party-audio';
+import { provideI18n } from './i18n/provide-i18n';
 
 describe('app routes', () => {
   afterEach(() => vi.restoreAllMocks());
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), { provide: PARTY_AUDIO_FACTORY, useValue: vi.fn(() => null) }],
+      providers: [provideRouter(routes), provideI18n(), { provide: PARTY_AUDIO_FACTORY, useValue: vi.fn(() => null) }],
     });
   });
 
@@ -30,8 +31,8 @@ describe('app routes', () => {
     expect(page).toBeInstanceOf(WorkPage);
     const el = harness.routeNativeElement as HTMLElement;
     expect(el.querySelector('app-hero')).toBeNull();
-    expect(el.querySelector('h1')?.textContent?.trim()).toBe('All projects');
-    expect(TestBed.inject(Title).getTitle()).toBe('Work · Bartosz Kurek');
+    expect(el.querySelector('h1')?.textContent?.trim()).toBe('Wszystkie projekty');
+    expect(TestBed.inject(Title).getTitle()).toBe('Projekty · Bartosz Kurek');
   });
 
   it('redirects unknown paths to the home page', async () => {

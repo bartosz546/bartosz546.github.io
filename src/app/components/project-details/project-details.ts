@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, computed, inject, input, output, sig
 import { NgOptimizedImage } from '@angular/common';
 import { PROJECTS, Project } from '../../models';
 import { prefersReducedMotion } from '../../utils/motion';
+import { TranslationService } from '../../i18n/translation.service';
 
 /** Close animation duration (matches project-details.scss). */
 export const DETAILS_CLOSE_MS = 200;
@@ -20,6 +21,7 @@ export class ProjectDetails {
   /** Fires after the dialog has fully closed. */
   readonly closed = output<void>();
 
+  protected readonly i18n = inject(TranslationService);
   readonly index = signal(0);
   readonly isOpen = signal(false);
   protected readonly closing = signal(false);

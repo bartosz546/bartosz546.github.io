@@ -9,18 +9,8 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { PARTY_TRACK_TITLE } from '../../config/party.config';
-import { PartyModeService, PartyStatus } from '../../party/party-mode.service';
-
-/** Screen-reader announcements per status. */
-const ANNOUNCEMENTS: Record<PartyStatus, string> = {
-  idle: '',
-  loading: 'Loading…',
-  playing: `Now playing: ${PARTY_TRACK_TITLE}`,
-  blocked: 'Tap to play',
-  paused: 'Music paused',
-  error: "Music can't play here, animations continue",
-};
+import { PartyModeService } from '../../party/party-mode.service';
+import { TranslationService } from '../../i18n/translation.service';
 
 type Hint = 'blocked' | 'paused' | 'error' | null;
 
@@ -35,6 +25,7 @@ export const ATTRACT_MS = 5200;
 })
 export class PartyToggle {
   private readonly party = inject(PartyModeService);
+  protected readonly i18n = inject(TranslationService);
   private readonly button = viewChild.required<ElementRef<HTMLButtonElement>>('toggleButton');
   protected readonly active = this.party.active;
 
@@ -70,7 +61,8 @@ export class PartyToggle {
         }
         if (status === 'playing') this.hasPlayed = true;
         if (status === 'loading' && this.hasPlayed) return;
-        this.announcement.set(ANNOUNCEMENTS[status]);
+        // Read once per status change: switching language intentionally does not re-announce.
+        this.announcement.set(this.i18n.t().party.announcements[status]);
       });
     });
   }

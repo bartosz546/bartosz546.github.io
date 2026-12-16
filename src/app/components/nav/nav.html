@@ -3,10 +3,22 @@
   <div class="header-actions">
     <app-party-toggle />
     <span class="header-divider" aria-hidden="true"></span>
-    <nav class="nav" aria-label="Main">
-      <a class="nav-link" routerLink="/" fragment="about">About</a>
-      <a class="nav-link" routerLink="/work" routerLinkActive="is-active" ariaCurrentWhenActive="page">Work</a>
-      <a class="nav-cta" routerLink="/" fragment="contact">Say hello</a>
+    <nav class="nav" [attr.aria-label]="i18n.t().nav.ariaLabel">
+      <a
+        class="nav-link"
+        routerLink="/"
+        fragment="top"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="homeActiveOptions"
+        >{{ i18n.t().nav.home }}</a
+      >
+      <a class="nav-link" routerLink="/" fragment="about">{{ i18n.t().nav.about }}</a>
+      <a class="nav-link" routerLink="/work" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{
+        i18n.t().nav.work
+      }}</a>
+      <a class="nav-cta" routerLink="/" fragment="contact">{{ i18n.t().nav.sayHello }}</a>
     </nav>
   </div>
+  <app-lang-switch class="lang-switch" />
 </header>
