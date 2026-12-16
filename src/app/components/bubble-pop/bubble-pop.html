@@ -1,0 +1,10 @@
+<span class="pop-ring"></span>
+@for (d of droplets; track $index) {
+  <span
+    class="pop-drop"
+    [style.--a]="d.a + 'deg'"
+    [style.--dist]="d.dist"
+    [style.--s]="d.s + 'px'"
+    [style.animation-delay.ms]="d.delay"
+  ></span>
+}

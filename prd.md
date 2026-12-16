@@ -24,7 +24,7 @@ Source of truth for visuals, copy, and data: the design handoff at
 
 ## Tech constraints
 - Angular, standalone components — see Task I1 for migration off the scaffolded baseline.
-- Single-page scroll layout with anchor navigation (`#experience`, `#work`, `#contact`); no Angular Router pages for v1 (`app.routes.ts` stays empty or handles only a 404/redirect if added later).
+- Home is a single scroll page with in-page anchors (`/#about`, `/#contact`); Angular Router (path location) adds a lazy-loaded `/work` page listing all projects, opened by the nav "Work" link; unknown paths redirect to `/` (GitHub Pages serves `404.html` = `index.html` as fallback).
 - Component-scoped SCSS with a shared `_tokens.scss` of CSS custom properties (see Design Tokens) — no third-party UI framework.
 - Static assets copied from the design handoff's `assets/` folder into `src/assets/`.
 
@@ -104,7 +104,7 @@ Fixed top, full width, `padding:20px 48px`, background `oklch(0.16 0.02 250 / 0.
 - **Project card tilt**: same tilt technique per-card on mousemove (smaller angle, ~8deg) plus a `translateY(-6px)` lift and shadow on hover; reset on mouseleave.
 - **Marquee**: pure CSS `@keyframes` loop, no JS.
 - **Nav/eyebrow entrance**: a simple one-shot `fadeInDown` keyframe animation on page load for the hero eyebrow label.
-- No routing — single scrolling page with in-page anchor links (`#experience`, `#work`, `#contact`).
+- Routing: `/` (home, in-page anchor links `/#about`, `/#contact`, `/#top`) and `/work` (all-projects grid; each card opens the project details dialog). Anchor scrolling via `withInMemoryScrolling`.
 
 ## State Management
 No real app state. Only ephemeral, purely presentational, DOM-driven state:

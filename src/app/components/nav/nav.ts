@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { PartyToggle } from '../party-toggle/party-toggle';
 
 @Component({
   selector: 'app-nav',
-  imports: [],
+  imports: [PartyToggle, RouterLink, RouterLinkActive],
   templateUrl: './nav.html',
-  styleUrl: './nav.scss'
+  styleUrl: './nav.scss',
 })
-export class Nav {
-}
+export class Nav {}

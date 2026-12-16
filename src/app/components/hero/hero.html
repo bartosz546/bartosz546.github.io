@@ -1,24 +1,27 @@
-<section class="hero" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
-  <div class="orb orb1" [style.transform]="orb1Transform()"></div>
-  <div class="orb orb2" [style.transform]="orb2Transform()"></div>
+<section #stage id="top" class="hero" [class.party]="party.active()">
+  @if (party.active()) {
+    <app-neon-backdrop class="hero-backdrop" aria-hidden="true" />
+    <app-party-fx />
+  } @else {
+    <div class="hero-backdrop" aria-hidden="true"></div>
+  }
 
-  <div class="hero-left">
-    <p class="eyebrow">CHAPTER 01 · INTRO</p>
-    <h1>Speed of AI.<br />Judgment of <span class="accent">a decade.</span></h1>
-    <p class="bio">I'm <strong>Bartosz Kurek</strong>, a software engineer who pairs modern AI tooling with 10+ years of production experience — shipping AI agent evaluation frameworks, enterprise maritime platforms, and blockchain systems that don't break.</p>
-    <p class="meta">10+ years shipping · Warsaw, Poland (Remote)</p>
-    <div class="badge"><span class="dot"></span><span><strong>This entire site was built in 2 hours</strong> — designed with Claude Code, translated to Angular, and published.</span></div>
-    <div class="cta-row">
-      <a class="btn btn-solid" href="mailto:Bartosz546@gmail.com">Email me →</a>
-      <a class="btn btn-outline" href="https://www.linkedin.com/in/bartosz546/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
+  <h1 class="hero-watermark"><span>Bartosz</span>&ngsp;<span>Kurek</span></h1>
 
-  <div class="hero-right">
-    <div class="photo-perspective">
-      <div class="photo-card" [style.transform]="photoTransform()">
-        <img ngSrc="assets/My-Portrait.jpg" alt="Bartosz Kurek" width="340" height="420" priority />
-      </div>
-    </div>
-  </div>
+  @if (showScene()) {
+    <spline-viewer
+      class="hero-scene"
+      [attr.url]="sceneUrl()"
+      aria-hidden="true"
+      events-target="global"
+      background="rgba(0,0,0,0)"
+      loading="eager"
+      loading-anim-type="spinner-small-dark"
+    ></spline-viewer>
+  }
+  <div class="hero-fade" aria-hidden="true"></div>
+
+  <app-nav class="hero-nav" />
+
+  <app-bubble-field id="work" class="work" [projects]="projects()" />
 </section>

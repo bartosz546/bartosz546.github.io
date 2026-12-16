@@ -1,0 +1,9 @@
+@for (s of slots(); track s.project.name; let i = $index) {
+  <app-project-bubble class="slot" [style]="s.style" [project]="s.project" (popped)="onPopped(i)" />
+}
+
+<button #allButton type="button" class="all-projects" aria-haspopup="dialog" (click)="openAll()">
+  All projects <span class="all-count">({{ dialogProjects().length }})</span>
+</button>
+
+<app-project-details [projects]="dialogProjects()" (closed)="onClosed()" />

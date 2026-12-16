@@ -1,0 +1,110 @@
+// Party Mode: neon night stage + audio-reactive light show on the hero.
+// Selectors start with `section.hero.party` so they outrank the hero's
+// emulated-encapsulation rules (component styles load after this sheet).
+//
+// Motion comes from DanceEngine (inline transforms/opacity, data-dance on the
+// hero); BeatDriver still sets data-beat, --beat-s and --bar-hue (per bar).
+// Photosensitivity (WCAG 2.3.1): large light layers rise at most 3×/s (FlashGuard),
+// flare ≤ 0.15 and wash ≤ 0.2 opacity, the wash only on chorus downbeats (≈0.52 Hz).
+
+section.hero.party {
+  color-scheme: dark;
+  background: var(--neon-bg);
+
+  // Neon edge where the dark stage meets the light page.
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-violet), var(--neon-magenta), transparent);
+    box-shadow: 0 0 14px 1px rgba(139, 92, 246, 0.6);
+    pointer-events: none;
+  }
+
+  .hero-backdrop {
+    background: var(--neon-bg);
+  }
+
+  // Decorative neon logotype behind the scene; the full-contrast name is in the nav.
+  .hero-watermark {
+    background: linear-gradient(100deg, var(--neon-cyan), var(--neon-violet) 35%, var(--neon-magenta) 55%, var(--neon-cyan) 80%) 0 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+    opacity: 0.55;
+    filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.55));
+    animation:
+      party-fade-in 1.2s ease-out both,
+      party-shimmer 8s linear infinite;
+  }
+
+  // Dark-stage tokens for the nav only; the bubble field and its dialog keep the light theme.
+  .hero-nav {
+    --color-ink: var(--neon-text);
+    --color-ink-soft: #dadff0;
+    --color-nav-link: var(--color-on-dark-link);
+    --color-surface: var(--neon-bg);
+    --color-accent: var(--neon-cyan);
+  }
+
+  .hero-fade {
+    background: linear-gradient(to bottom, rgba(5, 6, 15, 0.75), rgba(5, 6, 15, 0));
+  }
+
+  // The bubbles and their details dialog are light-themed: keep native controls light.
+  .work {
+    color-scheme: light;
+  }
+}
+
+@keyframes party-shimmer {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+// Smooth power-on (no flicker).
+@keyframes party-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.hero.party .hero-watermark {
+    animation: none;
+  }
+}
+
+// ---- Bar hue + dance hooks (never set under reduced motion: no driver runs) ----
+@media (prefers-reduced-motion: no-preference) {
+  // Bar colour shift: a hard switch once per bar, no transition. Only the aurora
+  // blobs and the effect layer turn; the grid, canvas and scanlines stay unfiltered.
+  section.hero.party[data-beat] {
+    .party-fx {
+      filter: hue-rotate(var(--bar-hue, 0deg));
+    }
+
+    .neon-backdrop .aurora {
+      filter: blur(40px) hue-rotate(var(--bar-hue, 0deg));
+
+      @media (max-width: 767px) {
+        filter: blur(30px) hue-rotate(var(--bar-hue, 0deg));
+      }
+    }
+  }
+
+  // The dance engine scrolls the grid itself (speed follows the music); the CSS
+  // scroll stays as the fallback when no engine runs.
+  section.hero.party[data-dance] .grid-plane {
+    animation: none;
+  }
+}

@@ -1,0 +1,115 @@
+// Static geometry only; DanceEngine animates opacity/scale inline.
+:host {
+  --horizon: 48%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pfx-flare,
+.pfx-wash,
+.pfx-sun,
+.pfx-ring,
+.robot-halo {
+  position: absolute;
+  pointer-events: none;
+}
+
+.pfx-flare {
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 40% 35% at 18% 22%, rgba(59, 232, 255, 0.9), transparent 70%),
+    radial-gradient(ellipse 38% 34% at 82% 28%, rgba(255, 79, 216, 0.85), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 88%, rgba(139, 92, 246, 0.9), transparent 70%);
+}
+
+.pfx-wash {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(220, 210, 255, 0.95), rgba(139, 92, 246, 0.4) 55%, transparent 80%);
+}
+
+// Synthwave sun sitting on the backdrop's horizon line, cut by horizontal slats.
+.pfx-sun {
+  --sun: min(38vw, 440px);
+  left: 50%;
+  bottom: var(--horizon);
+  width: var(--sun);
+  height: calc(var(--sun) / 2);
+  margin-left: calc(var(--sun) / -2);
+  border-radius: var(--sun) var(--sun) 0 0;
+  transform-origin: 50% 100%;
+  background: linear-gradient(to bottom, #ffd36e, #ff8fc8 45%, var(--neon-magenta) 75%, var(--neon-violet));
+  opacity: 0.55;
+  // Classic slats: gaps widen towards the horizon.
+  $slats: linear-gradient(
+    to bottom,
+    #000 0 50%,
+    transparent 50% 54%,
+    #000 54% 65%,
+    transparent 65% 70%,
+    #000 70% 79%,
+    transparent 79% 86%,
+    #000 86% 92%,
+    transparent 92%
+  );
+  -webkit-mask-image: $slats;
+  mask-image: $slats;
+}
+
+.pfx-ring {
+  left: 50%;
+  top: 46%;
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  margin-left: calc(min(70vw, 760px) / -2);
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 2px solid var(--neon-cyan);
+  box-shadow:
+    0 0 24px rgba(59, 232, 255, 0.6),
+    inset 0 0 24px rgba(255, 79, 216, 0.5);
+  opacity: 0;
+}
+
+.robot-halo {
+  left: 50%;
+  top: 44%;
+  width: min(62vw, 640px);
+  aspect-ratio: 1;
+  margin-left: calc(min(62vw, 640px) / -2);
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 232, 255, 0.55), rgba(139, 92, 246, 0.3) 40%, transparent 70%);
+  opacity: 0.35;
+}
+
+@media (max-width: 767px) {
+  :host {
+    --horizon: 38%;
+  }
+
+  .pfx-sun {
+    --sun: 64vw;
+  }
+
+  .robot-halo,
+  .pfx-ring {
+    top: calc(110px + min(210px, 26svh));
+  }
+
+  .robot-halo {
+    width: 86vw;
+    margin-left: -43vw;
+  }
+
+  .pfx-ring {
+    width: 92vw;
+    margin-left: -46vw;
+  }
+}

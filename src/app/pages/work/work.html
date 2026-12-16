@@ -1,0 +1,30 @@
+<div class="work-header">
+  <app-nav />
+</div>
+
+<section class="work" aria-labelledby="work-heading">
+  <div class="work-inner">
+    <p class="eyebrow">Work</p>
+    <h1 #heading id="work-heading" tabindex="-1">All projects</h1>
+    <p class="count">{{ projects().length }} {{ projects().length === 1 ? 'project' : 'projects' }}</p>
+
+    <ul class="grid" role="list">
+      @for (p of projects(); track p.name; let i = $index) {
+        <li class="card">
+          <span class="thumb">
+            <img [ngSrc]="'assets/' + p.image" fill [priority]="i < 3" sizes="(max-width: 575px) 100vw, (max-width: 1199px) 50vw, 33vw" alt="" />
+          </span>
+          <span class="body">
+            <span class="tag">{{ p.tag }}</span>
+            <h2 class="name">
+              <button #card type="button" aria-haspopup="dialog" (click)="open(i)">{{ p.name }}</button>
+            </h2>
+            <span class="blurb">{{ p.blurb }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-project-details [projects]="projects()" (closed)="onClosed()" />

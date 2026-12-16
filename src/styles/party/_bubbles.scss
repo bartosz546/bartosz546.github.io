@@ -1,0 +1,32 @@
+// Party Mode bubbles: frostier glass for contrast on the dark stage. The dance
+// (DanceEngine) writes an inline transform on .bubble, never on its host (the drift
+// engine owns the host transform); hue-shift only the film rim (.bubble has backdrop-filter).
+
+section.hero.party {
+  app-project-bubble .bubble {
+    background:
+      radial-gradient(circle at 50% 58%, rgba(255, 255, 255, 0.84) 0 42%, rgba(255, 255, 255, 0.4) 60%, transparent 72%),
+      radial-gradient(closest-side, transparent 72%, rgba(150, 190, 255, 0.16) 90%, rgba(255, 255, 255, 0.55));
+  }
+
+  .bubble .bubble-sub,
+  .all-projects .all-count,
+  .project-details .counter {
+    color: var(--color-ink-soft);
+  }
+
+  .all-projects {
+    background: rgba(255, 255, 255, 0.72);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.85);
+    }
+  }
+}
+
+// The film rim turns with the bar hue (a hard switch once per bar).
+@media (prefers-reduced-motion: no-preference) {
+  section.hero.party[data-beat] .bubble::before {
+    filter: blur(0.6px) hue-rotate(var(--bar-hue, 0deg));
+  }
+}

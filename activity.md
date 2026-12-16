@@ -61,3 +61,54 @@ All 11 tasks (1-11; infrastructure Task I1 was N/A — already on latest Angular
 - Added `src/app/_tokens.scss` with 32 CSS custom properties (colors, fonts, type scale, spacing, radii) matching prd.md verbatim.
 - Added global keyframes (`floatSlow`, `fadeInDown`, `marquee`) to `styles.scss`; added Google Fonts links to `index.html`.
 - Reviewer: no findings. Tests/build: PASS.
+
+## 2026-12-15 — Redesign: light Spline-hero layout — COMPLETE
+- Implemented new design (`bartosz-kurek-site.zip` handoff): Hero with Spline 3D background (gradient fallback while `SPLINE_SCENE_URL` in `src/app/config/spline.config.ts` is a placeholder or reduced motion is on), nav inside hero, 3 project bubbles (Lost Relics, Q88, Provably Fair; links only when `Project.url` is set), new About (3 fact cards) and Footer (NEXBOT CC BY 4.0 credit), rewritten dark Contact panel (email, GitHub, LinkedIn; phone dropped). New tokens/fonts (Space Grotesk + Inter). Removed TechMarquee/Experience/Stats/Projects components.
+- Reviewer: approved with 2 non-trivial findings (unpinned Spline script loaded even on fallback; brittle placeholder test) + nits. Re-spawned developer: script now injected by Hero only when scene shown, pinned to @splinetool/viewer 2.0.249; test fixed; thumbnails use `fill`; unused router-outlet removed.
+- Tests/build: PASS (21/21). Browser check: no console errors, no overflow at 375px, bubbles stack on mobile.
+
+## 2026-12-15 — Hero: interactive robot layer + name watermark — COMPLETE
+- Replaced the large hero heading with a giant low-contrast "Bartosz Kurek" watermark h1 behind the Spline scene; always-on gradient backdrop underneath; `<spline-viewer>` gets `events-target="global"` (follows cursor across the window), transparent background, `pointer-events:none` (no touch-scroll capture), no drag hint. Spline export steps documented in `spline.config.ts`.
+- Reviewer requested changes (bubble 3 covered the watermark at 768–1440px; viewer could swallow touch scroll) + nits. Re-spawned developer; bubbles repositioned, fixes applied. Re-reviewed: approved.
+- Tests/build: PASS (23/23). Browser at 375/768/1440: no console errors, no overflow, no bubble/watermark overlap.
+- Open: robot not visible until a real `scene.splinecode` URL is set in `SPLINE_SCENE_URL` (user must remix/export NEXBOT in Spline).
+
+## 2026-12-15 — Hero: real NEXBOT scene wired in — COMPLETE
+- Remixed NEXBOT into the user's Spline account (background opacity 0, "NEXBOT" logo text hidden, renderer Both/Auto, mouse events Global) and exported as Spline Viewer; set `SPLINE_SCENE_URL` to the exported `scene.splinecode`. Custom Three.js robot idea dropped; footer CC BY 4.0 credit kept.
+- Mobile `.hero-scene` resized so the robot fits between nav and stacked bubbles.
+- Reviewer: approved (minor: ~32px canvas/bubble overlap at 375px, bubble draws over feet). Tests/build: PASS (23/23). Browser: robot renders with transparent bg over the watermark, head follows cursor; scene takes ~10-15s to appear.
+
+## 2026-12-15 — Hero polish batch — COMPLETE
+- Watermark font → Orbitron 700 uppercase (`--font-display`), resized to fit 375–1440 without bubble overlap.
+- About "Based in" → Cracow, Poland (Remote).
+- "Built with Spline" badge hidden via style injected into the viewer's shadow root (MutationObserver keeps it; cleaned up on destroy). Note: hiding the badge on Spline's free plan may conflict with Spline's terms — user informed.
+- Project bubbles restyled as pure-CSS soap bubbles in a new `ProjectBubble` component (iridescent rim, highlights, float, hover scale, reduced-motion off); hero.scss back under the 4kB budget.
+- Renamed "Lost Relics — Slot Game" → "Lost Relics".
+- Reviewer: approved (nits only). Tests/build: PASS (28/28). Browser 375/1024/1440: no errors/overflow, badge hidden.
+
+## 2026-12-15 — Hero: neon futuristic backdrop — COMPLETE
+- Hero is now a dark "neon night stage": new `NeonBackdrop` component (`src/app/components/neon-backdrop/`) with drifting cyan/violet/magenta aurora blobs, scrolling perspective synthwave grid + glowing horizon, canvas particles with glow sprites and occasional light streaks (`neon-particles.ts`: DPR cap, pauses when hidden/offscreen/reduced-motion, full cleanup), scanlines, sheen sweep, vignette. "Bartosz Kurek" watermark gets a shimmering neon gradient fill + glow. New `--neon-*` tokens; nav tokens scoped to dark; neon line at hero's bottom edge. Rest of the site stays light.
+- Reviewer requested changes (bubble sub-labels/count fell below 4.5:1 on the dark stage; dialog inherited dark color-scheme; per-frame allocation; 0×0 resize collapse; fragile rAF test) + nits. Re-spawned developer: labels → ink-soft and frostier bubble/pill glass, `.work` color-scheme light, `NEON_WINDOW` token for tests, live reduced-motion listener. Re-review: approved; 2 minor follow-ups (dialog counter contrast, redraw on resize while paused) also fixed.
+- Tests/build: PASS (77/77, no budget warnings). Browser desktop/375px/dialog: no errors, no overflow, readable. Reduced motion verified by unit tests only (pane can't emulate it).
+
+## 2026-12-16 — Party Mode (light default restored + neon/music toggle) — COMPLETE
+- Original light hero restored as default (exact pre-neon values; NeonBackdrop/canvas only created in party mode). New "Party mode" toggle in the header (aria-pressed; icon-only 44px on mobile).
+- Party on: neon stage + `PartyFx` (beat flares, downbeat wash/shockwave, synthwave sun, robot halo, per-bar hue shift on auroras), particle pulses/shooting-star bursts, bubble bounce ripple, robot head-bang — all scoped to `.hero.party`. Music: Bag Raiders "Shooting Stars" (YouTube feA64wXhbjo) in a visible ≥200×200 youtube-nocookie mini-player, starts and loops at 0:22 (chorus). Beat sync: 125 BPM phase-locked to `getCurrentTime()` (`src/app/party/`), hard 3 Hz flip cap (WCAG 2.3.1); error fallback = free-running clock + "Open on YouTube". Mobile: minimise pauses + collapses player. Reduced motion: music + palette, no beat effects. Config in `src/app/config/party.config.ts` (`FIRST_BEAT_OFFSET_S` still 0 — tune by ear).
+- Reviewer: 3 rounds (mobile player overlap, 3 Hz guard incl. seeks, focus handling, live region, idle-pause vs pop animations, mod() fallback, hue/red, filter cost) → APPROVED. User added 0:22 start mid-task.
+- Tests/build: PASS (147/147, no budget warnings). Browser desktop + 375px: embed plays from 0:22, beat alternates ~480ms, toggle off restores light hero, minimise/expand/close + focus OK, no console errors (only known third-party warnings).
+
+## 2026-12-16 — Party Mode v2: local MP3, audio-reactive dance, robot arms, neon button — COMPLETE
+- YouTube removed (youtube-api, party-player, `_player.scss` deleted). Music = local `public/audio/shooting-stars.mp3` (user-supplied), preloaded at app start (`preload='auto'`, `metadata` under Save-Data), cue/loop point `PARTY_START_S = 23.5`; play() inside the click; blocked/paused/error hints + live region live in the toggle.
+- Audio-reactive dance adapted from HyperFrames "audio-reactive" skill (read, not installed): `npm run features` (ffmpeg + `scripts/extract-audio-features.mjs`) pre-extracts bass/mid/high/energy, kicks/hats, beat offset (0.33 s) and sections into `public/audio/shooting-stars.features.json` (~69 kB, committed). `dance-engine.ts` + `choreography.ts` + `dance-envelope.ts`: attack/release envelopes, per-section moves (intro/verse/build/chorus), bubbles hop/squash/wave, robot element nearly still (≤4px bob on kicks), camera punch, grid speed by energy. Stiff per-beat CSS keyframes removed. Fallback: section map + 125 BPM grid.
+- Robot arms dance inside the Spline scene via `spline-viewer._spline` runtime (`robot-arms.ts`, `robot-arms-rig.ts`): free axes `Hand LEFT.rotation.x` + `arm.rotation.z` on both rigs (found by name/parent, not uuid), alternate L/R on kicks, both up on chorus downbeats; cursor-follow off during party; base pose cached per scene and restored on stop.
+- Party Mode button: neon pill before the nav links (`[PARTY MODE] | About · Work · Say hello`), conic gradient ring + glow attention motion for ~5 s after load (WCAG 2.2.2), pressed = gradient fill + stop icon + EQ bars, 48px icon on mobile.
+- WCAG 2.3.1: one shared FlashGuard for hue switches + flare/wash/ring (≤3 rises/s, verified against the real features file).
+- Reviewer: 2 rounds → APPROVED (combined flash guard, hot-path allocations, retry after media error, pop snap, grid jump, rig base capture/restore hardening). Tests/build: PASS (289/289 incl. other work; party scope 214/214). Browser: preload 206, start 23.5 s, loop OK, dance + arms move, stop restores everything, no console errors.
+- Note: unrelated `/work` page work by another session was landing concurrently (pages/work, app.routes, app.config.ts, hero.ts).
+
+## 2026-12-16 — Work page (`/work`, all projects) — COMPLETE
+- Nav "Work" now routes to a separate lazy `/work` page (`src/app/pages/work/`) listing all 15 projects as cards; each card opens the existing ProjectDetails dialog, focus returns to the card on close, h1 focused on arrival. Home content moved to `pages/home/`; `app.html` = `<main><router-outlet/></main>` + footer.
+- Path routing (not hash, so `/#about` fragments keep working); GitHub Pages deep links rely on `ng deploy`'s 404.html copy. Anchor scrolling + `onSameUrlNavigation: 'reload'`. Nav uses routerLink/fragment, `aria-current="page"` on Work. Titles: "Bartosz Kurek" / "Work · Bartosz Kurek".
+- Party mode keeps playing across pages (root service). Fix: hero now unloads the Spline viewer on destroy (was spamming WebGPU errors after navigating away).
+- Reviewer: CHANGES REQUESTED (h2 inside button, nested header, focus style, spy timing) → fixed → APPROVED. Tester: LCP `priority` warning on mobile → fixed (`[priority]="i < 3"`).
+- Tests/build: PASS (297/297, no budget warnings). Browser desktop + 375px: grid, dialog, focus return, /work → /#about scroll OK.

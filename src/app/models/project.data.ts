@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
   {
     image: 'lost_relics.webp',
     tag: 'Game Dev · NetEnt',
-    name: 'Lost Relics — Slot Game',
+    name: 'Lost Relics',
     blurb:
       'Core game logic and high-performance client animations for a top-selling slot title generating $20M+ in revenue.',
   },

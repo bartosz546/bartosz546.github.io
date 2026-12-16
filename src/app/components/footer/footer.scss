@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-x) 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 0 20px 40px;
+  }
+}

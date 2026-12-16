@@ -1,77 +1,125 @@
 :host {
-  display: contents;
-  --nav-link-color: oklch(0.85 0.01 250);
+  display: block;
+  position: relative;
+  width: 100%;
 }
 
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
+.site-header {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px var(--space-x);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 48px;
-  background: oklch(0.16 0.02 250 / 0.75);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-border-subtle);
+  gap: 16px;
 }
 
 .wordmark {
   font-family: var(--font-heading);
+  font-size: 22px;
   font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-}
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.nav-right a {
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
-  color: var(--nav-link-color);
+  color: var(--color-ink);
   text-decoration: none;
-  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  &:hover {
+    color: var(--color-ink);
+  }
 }
 
-.badge {
+// Party toggle, divider, then the links; "Say hello" stays last.
+.header-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-divider {
+  width: 1px;
+  height: 24px;
+  background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+}
+
+.nav-link {
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-nav-link);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-ink);
+  }
+
+  // Current page (/work): ink colour plus an accent underline.
+  &.is-active {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+}
+
+.nav-cta {
+  margin-left: 8px;
+  padding: 12px 22px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-strong);
-  font-size: var(--text-mono-lg);
-  color: var(--nav-link-color);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-surface);
+    background: var(--color-ink-soft);
+  }
 }
 
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-success);
-  box-shadow: 0 0 8px var(--color-success);
-}
-
-@media (max-width: 575px) {
-  nav {
+// Small screens: wordmark on row 1, the whole action group left-aligned on row 2.
+@media (max-width: 767px) {
+  .site-header {
     padding: 16px 20px;
+    gap: 8px;
   }
 
-  .nav-right {
-    gap: 12px;
+  .header-actions {
+    flex-basis: 100%;
+    gap: 4px;
   }
 
-  .nav-right a {
-    font-size: 11px;
-  }
-
-  .badge {
+  .header-divider {
     display: none;
+  }
+
+  .nav {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 12px 10px;
+  }
+
+  .nav-cta {
+    margin-left: 4px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 359px) {
+  .nav-link {
+    padding: 12px 8px;
   }
 }

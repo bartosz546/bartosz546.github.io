@@ -1,0 +1,186 @@
+// @property --party-a and the party-spin / party-breathe / party-eq keyframes live in src/styles.scss.
+:host {
+  position: relative;
+  display: inline-flex;
+}
+
+.party-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neon-text);
+  background:
+    linear-gradient(var(--neon-bg), var(--neon-bg)) padding-box,
+    conic-gradient(from var(--party-a), var(--neon-cyan), var(--neon-violet), var(--neon-magenta), var(--neon-cyan)) border-box;
+  box-shadow:
+    0 0 12px rgba(139, 92, 246, 0.35),
+    0 0 2px rgba(59, 232, 255, 0.5);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+
+  &:not([aria-pressed='true']):hover {
+    background:
+      linear-gradient(var(--neon-bg-2), var(--neon-bg-2)) padding-box,
+      conic-gradient(from var(--party-a), var(--neon-cyan), var(--neon-violet), var(--neon-magenta), var(--neon-cyan)) border-box;
+    box-shadow: 0 0 18px 2px rgba(255, 79, 216, 0.45);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  &[aria-pressed='true'] {
+    border-color: transparent;
+    color: var(--neon-bg);
+    background: linear-gradient(100deg, var(--neon-cyan), var(--neon-violet) 50%, var(--neon-magenta)) border-box;
+    box-shadow: 0 0 16px rgba(255, 79, 216, 0.5);
+
+    // Neon bars would vanish on the matching gradient, so they follow the dark label.
+    .icon,
+    .bar {
+      fill: currentColor;
+      stroke: currentColor;
+    }
+  }
+}
+
+.icon {
+  flex: none;
+  fill: var(--neon-cyan);
+  stroke: var(--neon-cyan);
+}
+
+.eq {
+  flex: none;
+  overflow: visible;
+}
+
+.bar {
+  fill: var(--neon-cyan);
+
+  &:nth-child(2) {
+    fill: var(--neon-violet);
+    animation-delay: -0.3s;
+  }
+
+  &:nth-child(3) {
+    fill: var(--neon-magenta);
+    animation-delay: -0.6s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .party-toggle.attract {
+    animation:
+      party-spin 2.4s linear 0.4s 2,
+      party-breathe 1.2s ease-in-out 0.4s 4 alternate;
+  }
+
+  // Hover/focus must not cut the attract loop short (it would restart the spin).
+  .party-toggle:not([aria-pressed='true'], .attract):is(:hover, :focus-visible) {
+    animation: party-spin 2.4s linear 1;
+  }
+
+  .party-toggle[aria-pressed='true'] .bar {
+    animation-name: party-eq;
+    animation-duration: 0.9s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+}
+
+// Status hint under the toggle; absolutely positioned so the header never reflows.
+.party-hint {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 32px));
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(59, 232, 255, 0.55);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--neon-text);
+  background: rgba(5, 6, 15, 0.88);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+}
+
+button.party-hint {
+  min-height: 32px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--neon-cyan);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// The EQ only fits on wide screens.
+@media (max-width: 1023px) {
+  .eq {
+    display: none;
+  }
+}
+
+// Small screens: a 48px icon circle that starts the action row; the label stays as hidden text.
+@media (max-width: 767px) {
+  .party-toggle {
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

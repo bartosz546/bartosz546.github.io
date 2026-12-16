@@ -5,3 +5,4 @@ export * from './stat.data';
 export * from './project.model';
 export * from './project.data';
 export * from './tech-stack.data';
+export * from './featured-projects.data';

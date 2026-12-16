@@ -1,0 +1,8 @@
+// Party Mode robot: DanceEngine writes an inline compositor-only transform on the
+// viewer element (today only a subtle kick bob). Never filter the WebGL canvas.
+@media (prefers-reduced-motion: no-preference) {
+  section.hero.party spline-viewer.hero-scene {
+    transform-origin: 50% 85%;
+    will-change: transform;
+  }
+}

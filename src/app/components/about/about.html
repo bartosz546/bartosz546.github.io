@@ -1,0 +1,23 @@
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="about-inner">
+    <div class="about-head">
+      <p class="eyebrow">About</p>
+      <h2 id="about-heading">A little about me</h2>
+    </div>
+    <div class="about-body">
+      <p class="intro">
+        I'm Bartosz Kurek, a software engineer who pairs modern AI tooling with 10+ years of production
+        experience — shipping AI agent evaluation frameworks, enterprise maritime platforms, and blockchain
+        systems that don't break.
+      </p>
+      <dl class="facts">
+        @for (fact of facts; track fact.label) {
+          <div class="fact">
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+</section>

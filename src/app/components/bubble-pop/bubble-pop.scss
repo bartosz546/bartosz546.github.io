@@ -1,0 +1,62 @@
+// Overlays the bubble; --d (diameter) is inherited from the slot host.
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pop-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(150, 190, 255, 0.35),
+    inset 0 0 12px rgba(182, 156, 255, 0.35);
+  opacity: 0;
+  animation: pop-ring 300ms cubic-bezier(0.2, 0.7, 0.3, 1) 90ms both;
+}
+
+.pop-drop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--s, 5px);
+  height: var(--s, 5px);
+  margin: calc(var(--s, 5px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 35%, rgba(200, 225, 255, 0.95) 60%, rgba(255, 170, 230, 0.85));
+  box-shadow: 0 0 4px rgba(122, 215, 255, 0.55);
+  opacity: 0;
+  animation: pop-drop 380ms cubic-bezier(0.15, 0.7, 0.3, 1) 100ms both;
+}
+
+@keyframes pop-ring {
+  from {
+    scale: 1;
+    opacity: 0.8;
+  }
+  to {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+
+// The droplet rides its ray (rotate) outward from just inside the rim.
+@keyframes pop-drop {
+  0% {
+    transform: rotate(var(--a, 0deg)) translateX(calc(var(--d, 160px) * 0.42)) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(var(--a, 0deg)) translateX(calc(var(--d, 160px) * var(--dist, 0.65))) scale(0.4);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,197 @@
+// Layers bottom→top: base, aurora ×3, grid, horizon, particles, scanlines, sheen, vignette.
+:host {
+  --horizon: 48%;
+  --cell: 64px;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--neon-bg);
+}
+
+.layer,
+.aurora,
+.grid,
+.horizon,
+.sheen {
+  position: absolute;
+  pointer-events: none;
+}
+
+.layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.base {
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--neon-bg-2), var(--neon-bg) 70%);
+}
+
+.aurora {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c) 0, transparent 65%);
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  opacity: var(--o);
+  will-change: transform;
+  animation: neon-drift var(--dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.a-cyan {
+  --c: var(--neon-cyan);
+  --size: 60vmax;
+  --o: 0.4;
+  --dur: 19s;
+  --delay: -4s;
+  --dx: 8vmax;
+  --dy: 6vmax;
+  --s: 1.12;
+  top: -28vmax;
+  left: -20vmax;
+}
+
+.a-magenta {
+  --c: var(--neon-magenta);
+  --size: 55vmax;
+  --o: 0.35;
+  --dur: 23s;
+  --delay: -9s;
+  --dx: -7vmax;
+  --dy: 5vmax;
+  --s: 0.9;
+  top: -8vmax;
+  right: -22vmax;
+}
+
+.a-violet {
+  --c: var(--neon-violet);
+  --size: 70vmax;
+  --o: 0.5;
+  --dur: 27s;
+  --delay: -15s;
+  --dx: 6vmax;
+  --dy: -4vmax;
+  --s: 1.08;
+  bottom: -42vmax;
+  left: calc(50% - 35vmax);
+}
+
+@keyframes neon-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(var(--dx), var(--dy), 0) scale(var(--s));
+  }
+}
+
+.grid {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--horizon);
+  overflow: hidden;
+  perspective: 420px;
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+
+.grid-plane {
+  position: absolute;
+  inset: -100% -50% 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(70deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(59, 232, 255, 0.28) 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(0deg, rgba(139, 92, 246, 0.32) 0 1px, transparent 1px var(--cell));
+  // One cell per two beats in Party Mode (--beat-s comes from the hero stage).
+  animation: neon-grid calc(var(--beat-s, 1.4s) * 2) linear infinite;
+}
+
+@keyframes neon-grid {
+  from {
+    transform: rotateX(70deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotateX(70deg) translate3d(0, var(--cell), 0);
+  }
+}
+
+.horizon {
+  left: 0;
+  right: 0;
+  bottom: var(--horizon);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-cyan) 25%, var(--neon-violet) 50%, var(--neon-magenta) 75%, transparent);
+  box-shadow: 0 0 18px 2px rgba(255, 79, 216, 0.55);
+  animation: neon-pulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes neon-pulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scanlines {
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
+  opacity: 0.6;
+}
+
+.sheen {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.07) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: neon-sheen 9s ease-in-out infinite;
+}
+
+@keyframes neon-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.vignette {
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+:host[data-static] * {
+  will-change: auto !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  :host {
+    --horizon: 38%;
+    --cell: 40px;
+  }
+
+  .aurora {
+    --size: 90vmax;
+    filter: blur(30px);
+  }
+
+  .sheen {
+    display: none;
+  }
+}

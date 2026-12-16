@@ -1,0 +1,254 @@
+:host {
+  display: contents;
+}
+
+// Frosted glass card in the top layer; .card holds the content so clicks on
+// the dialog element itself only come from the backdrop.
+.project-details {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: min(560px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100svh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  overflow: visible;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 30px 80px rgba(18, 20, 26, 0.18),
+    0 8px 24px rgba(18, 20, 26, 0.08);
+  pointer-events: auto;
+
+  // 1px iridescent rim.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from 210deg, #ff9ad5, #ffd36e, #a6ffbf, #7ad7ff, #b69cff, #ff9ad5);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  &[open] {
+    animation: details-in 280ms var(--ease) both;
+  }
+
+  &.closing {
+    animation: details-out 200ms ease-in both;
+  }
+
+  &::backdrop {
+    background: rgba(246, 247, 249, 0.45);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: backdrop-in 280ms ease both;
+  }
+
+  &.closing::backdrop {
+    animation: backdrop-in 200ms ease reverse both;
+  }
+}
+
+.card {
+  position: relative;
+  max-height: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 20px 18px;
+  border-radius: inherit;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: content-in 240ms var(--ease) both;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+  box-shadow: inset 0 0 0 1px rgba(18, 20, 26, 0.06);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.tag {
+  margin-top: 18px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.title {
+  margin: 10px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 4.6vw, 28px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.blurb {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+}
+
+.visit {
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+  color: #fff;
+  background: var(--color-ink);
+  transition: background 0.2s ease;
+
+  &:hover {
+    color: #fff;
+    background: var(--color-accent);
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.counter {
+  min-width: 4.5em;
+  text-align: center;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(18, 20, 26, 0.08);
+  border-radius: 50%;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    scale 0.2s ease;
+
+  &:hover {
+    background: #fff;
+    scale: 1.06;
+  }
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 30px;
+  right: 30px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+// Below 640px: bottom sheet.
+@media (max-width: 639px) {
+  .project-details {
+    width: 100%;
+    max-height: 88svh;
+    margin: auto 0 0;
+    border-radius: 28px 28px 0 0;
+
+    &[open] {
+      animation-name: sheet-in;
+    }
+
+    &.closing {
+      animation-name: sheet-out;
+    }
+  }
+
+  .card {
+    padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .close {
+    top: 26px;
+    right: 26px;
+  }
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes details-out {
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-details,
+  .project-details::backdrop,
+  .content {
+    animation: none !important;
+  }
+}
